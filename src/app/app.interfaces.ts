@@ -1,3 +1,5 @@
+export type LessonTargetType = 'student' | 'group';
+
 export interface Lesson {
     id: string;
     studentId: string;
@@ -13,6 +15,8 @@ export interface Lesson {
     realEndTime: string | null;
     note: string | null;
     paidByOwl: boolean | null;
+    targetType?: LessonTargetType;
+    targetId?: string;
 }
 
 export interface Student {
@@ -98,4 +102,20 @@ export interface UserInfo {
     id: string;
     currentCollection: string | null;
     email: string | null;
+}
+
+export interface Group {
+    id: string;
+    name: string;
+    students: string[];
+}
+
+export interface StudentCard {
+    student: Student;
+
+    prevLesson: Lesson | null;
+    nextLesson: Lesson | null;
+
+    unpaidLessons: number;
+    unpaidOwlLessons: number;
 }

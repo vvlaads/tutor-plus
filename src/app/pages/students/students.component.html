@@ -13,9 +13,7 @@
         <hr>
 
         <div class="search-block">
-            <app-search-filter 
-                [selectedFilter]="currentFilter"
-                (searchChange)="handleSearch($event)"
+            <app-search-filter [selectedFilter]="currentFilter" (searchChange)="handleSearch($event)"
                 (filterChange)="handleFilter($event)">
             </app-search-filter>
         </div>

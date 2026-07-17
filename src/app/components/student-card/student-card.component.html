@@ -1,0 +1,43 @@
+<div class="student-block" [style.background-color]="studentCard.student.color" (click)="studentClick.emit(studentCard.student.id)">
+
+    <!-- <div class="student-block-header" [class.desktop]="(deviceType$ | async) === 'desktop'"
+        [class.tablet]="(deviceType$ | async) === 'tablet'" [class.mobile]="(deviceType$ | async) === 'mobile'">
+
+        <span class="student-name">{{ studentCard.student.name }}</span>
+        <span class="lesson-owl-paid-badge" *ngIf="studentCard.student.from === 'Сова'">
+            {{studentCard.unpaidOwlLessons === 0 ? '✓' : '₽'}}
+        </span>
+        <span class="lesson-paid-badge" [class.paid]="studentCard.unpaidLessons === 0">
+            {{studentCard.unpaidLessons === 0 ? '✓' : '₽'}}
+        </span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="student-block-content" [class.desktop]="(deviceType$ | async) === 'desktop'"
+        [class.tablet]="(deviceType$ | async) === 'tablet'" [class.mobile]="(deviceType$ | async) === 'mobile'">
+
+        <div class="student-block-info">
+            <p>Предмет: <span class="student-value">{{ studentCard.student.subject }}</span></p>
+            <p>Телефон: <span class="student-value">{{ studentCard.student.phone ?
+                    formatPhoneNumber(studentCard.student.phone):'Отсутствует'}}</span>
+            </p>
+        </div>
+        
+        <div class="student-block-lessons">
+            <p>
+                Последнее занятие:
+                <span class="student-value">
+                    {{ isPrevLessonsLoading ? 'Загрузка...' : getPrevLessonDate(studentCard.prevLesson) }}
+                </span>
+            </p>
+            <p>
+                Следующее занятие:
+                <span class="student-value" [class.no-data]="!nextLessons.get(studentCard.student.id)"
+                    [class.stopped]="studentCard.student.isStopped">
+                    {{ isNextLessonsLoading ? 'Загрузка...' : getNextLessonDate(studentCard.student) }}
+                </span>
+            </p>
+        </div>
+    </div> -->
+</div>

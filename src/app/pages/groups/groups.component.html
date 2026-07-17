@@ -1,0 +1,16 @@
+<main class="content-wrapper" [style.margin-left.%]="pageMarginLeftPercentage"
+    [class.desktop]="(deviceType$ | async) === 'desktop'" [class.tablet]="(deviceType$ | async) === 'tablet'"
+    [class.mobile]="(deviceType$ | async) === 'mobile'">
+
+    <div class="group-list">
+    </div>
+
+    <div class="button-container" [class.desktop]="(deviceType$ | async) === 'desktop'"
+        [class.tablet]="(deviceType$ | async) === 'tablet'" [class.mobile]="(deviceType$ | async) === 'mobile'">
+        <button (click)="addGroup()" class="add-group-button">
+            <img src="https://raw.githubusercontent.com/vvlaads/tutor-plus-resources/main/Plus%20Icon.png"
+                class="add-icon">
+            <span class="button-text">Добавить группу</span>
+        </button>
+    </div>
+</main>

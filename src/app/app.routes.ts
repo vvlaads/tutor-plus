@@ -7,6 +7,7 @@ import { StudentProfileComponent } from './pages/student-profile/student-profile
 import { HomeComponent } from './pages/home/home.component';
 import { WaitListComponent } from './pages/wait-list/wait-list.component';
 import { redirectIfAuthGuard } from './guards/redirect-if-auth.guard';
+import { GroupsComponent } from './pages/groups/groups.component';
 
 export const routes: Routes = [
     { path: 'login', component: LoginComponent, canActivate: [redirectIfAuthGuard] },
@@ -15,5 +16,6 @@ export const routes: Routes = [
     { path: 'schedule', component: ScheduleComponent, canActivate: [authGuard] },
     { path: 'wait-list', component: WaitListComponent, canActivate: [authGuard] },
     { path: 'student/:id', component: StudentProfileComponent, canActivate: [authGuard] },
+    { path: 'groups', component: GroupsComponent, canActivate: [authGuard] },
     { path: '**', redirectTo: 'schedule' }
 ];

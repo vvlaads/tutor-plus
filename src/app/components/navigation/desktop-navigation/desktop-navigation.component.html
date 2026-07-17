@@ -37,6 +37,13 @@
                     class="button-icon">
                 <span class="button-text">Лист ожидания</span>
             </button>
+
+            <button class="nav-button" (click)="navigate.emit('groups')"
+                [class.isActive]="targetIsSelected('groups')">
+                <img src="https://raw.githubusercontent.com/vvlaads/tutor-plus-resources/main/Clocks.png"
+                    class="button-icon">
+                <span class="button-text">Группы</span>
+            </button>
         </div>
         <hr>
     </div>

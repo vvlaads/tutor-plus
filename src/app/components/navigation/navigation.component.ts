@@ -57,6 +57,8 @@ export class NavigationComponent implements OnInit, OnDestroy {
       this.selectedSection = Section.Schedule;
     } else if (url.startsWith('/wait-list') || url.includes('/wait-list/')) {
       this.selectedSection = Section.WaitList;
+    } else if (url.startsWith('/groups') || url.includes('/groups/')) {
+      this.selectedSection = Section.Groups;
     } else {
       this.selectedSection = Section.Home;
     }
@@ -76,6 +78,9 @@ export class NavigationComponent implements OnInit, OnDestroy {
       case 'wait-list':
         this.selectedSection = Section.WaitList;
         break;
+      case 'groups':
+        this.selectedSection = Section.Groups;
+        break;
     }
     this.router.navigate([target]);
   }
@@ -94,6 +99,8 @@ export class NavigationComponent implements OnInit, OnDestroy {
         return this.selectedSection === Section.Schedule;
       case 'wait-list':
         return this.selectedSection === Section.WaitList;
+      case 'groups':
+        return this.selectedSection === Section.Groups;
     }
     return false;
   }

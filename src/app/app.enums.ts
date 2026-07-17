@@ -7,7 +7,8 @@ export enum Section {
     Home = 'HOME',
     Students = 'STUDENTS',
     Schedule = "SCHEDULE",
-    WaitList = 'WAIT_LIST'
+    WaitList = 'WAIT_LIST',
+    Groups = 'GROUPS',
 }
 
 export enum ScheduleObject {

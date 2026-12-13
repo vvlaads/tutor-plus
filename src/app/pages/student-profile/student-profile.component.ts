@@ -1,10 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StudentService } from '../../services/student.service';
 import { LayoutService } from '../../services/layout.service';
 import { DialogMode } from '../../app.enums';
-import { SelectOptionWithIcon, Student } from '../../app.interfaces';
+import { Lesson, SelectOptionWithIcon, Student } from '../../app.interfaces';
 import { LessonSliderComponent } from '../../components/lesson-slider/lesson-slider.component';
 import { COMMUNICATION_OPTIONS, FROM_OPTIONS, PLATFORM_OPTIONS } from '../../app.constants';
 import { LessonService } from '../../services/lesson.service';
@@ -13,10 +13,12 @@ import { DialogService } from '../../services/dialog.service';
 import { StateService } from '../../services/state.service';
 import { Subject, takeUntil } from 'rxjs';
 import { DeviceService } from '../../services/device.service';
+import { convertStringToDate } from '../../functions/dates';
+import { NotificationComponent } from '../../components/notification/notification.component';
 
 @Component({
   selector: 'app-student-profile',
-  imports: [CommonModule, LessonSliderComponent],
+  imports: [CommonModule, LessonSliderComponent, NotificationComponent],
   templateUrl: './student-profile.component.html',
   styleUrl: './student-profile.component.css'
 })
@@ -35,6 +37,9 @@ export class StudentProfileComponent implements OnInit, OnDestroy {
   public formatPhoneNumber = formatPhoneNumber;
   private destroy$ = new Subject<void>();
   public deviceType$ = this.deviceService.deviceType$;
+
+  @ViewChild('notification')
+  public notification!: NotificationComponent;
 
   public constructor(private route: ActivatedRoute,
     private studentService: StudentService,
@@ -143,4 +148,75 @@ export class StudentProfileComponent implements OnInit, OnDestroy {
     }
     return 0;
   }
+
+
+  public async copyStudentSchedule(): Promise<void> {
+    if (!this.student) return;
+
+    const now = new Date();
+
+    const start = new Date(now);
+    start.setHours(0, 0, 0, 0);
+
+    const end = new Date(start);
+    end.setDate(end.getDate() + 15);
+
+    const lessons = await this.lessonService.getNextLessonsBeforeDateByStudentId(this.student.id, end);
+
+    // Сортируем по дате, затем по времени начала.
+    lessons.sort((a, b) => {
+      const dateComparison = a.date.localeCompare(b.date);
+
+      if (dateComparison !== 0) {
+        return dateComparison;
+      }
+
+      return a.startTime.localeCompare(b.startTime);
+    });
+
+    const formatLessonDate = (dateString: string): string => {
+      const date = convertStringToDate(dateString);
+
+      return date.toLocaleDateString('ru-RU', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+    };
+
+    let message = `Ваше расписание:`;
+
+    if (lessons.length === 0) {
+      message += '\nНа ближайшие две недели занятий нет.';
+    } else {
+      // Группируем занятия по датам.
+      const lessonsByDate = new Map<string, Lesson[]>();
+
+      for (const lesson of lessons) {
+        if (!lessonsByDate.has(lesson.date)) {
+          lessonsByDate.set(lesson.date, []);
+        }
+
+        lessonsByDate.get(lesson.date)!.push(lesson);
+      }
+
+      for (const [date, dayLessons] of lessonsByDate) {
+        message += `\n\n${formatLessonDate(date)}`;
+
+        for (const lesson of dayLessons) {
+          message += `\nС ${lesson.startTime} до ${lesson.endTime} мск`;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(message).then(() => {
+        this.notification.show('Расписание скопировано в буфер обмена!', 2000);
+      });
+    } catch (error) {
+      console.error('Ошибка копирования расписания:', error);
+      alert('Не удалось скопировать расписание.');
+    }
+  }
+
 }

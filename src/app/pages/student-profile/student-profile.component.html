@@ -37,12 +37,15 @@
                     </div>
                 </div>
 
-
                 <div class="divider"></div>
 
                 <div class="student-lessons">
                     <app-lesson-slider [studentId]="student.id"></app-lesson-slider>
                 </div>
+
+                <button class="copy-button mobile" (click)="copyStudentSchedule()">
+                    <span class="button-content"> Скопировать расписание на ближайшие две недели</span>
+                </button>
 
                 <div class="divider"></div>
 
@@ -204,6 +207,10 @@
                     <app-lesson-slider [studentId]="student.id"></app-lesson-slider>
                 </div>
 
+                <button class="copy-button" (click)="copyStudentSchedule()">
+                    <span class="button-content"> Скопировать расписание на ближайшие две недели</span>
+                </button>
+
                 <div class="divider"></div>
 
                 <div class="student-info">
@@ -335,4 +342,5 @@
             <span>Добавить занятие</span>
         </button>
     </div>
+    <app-notification #notification></app-notification>
 </main>

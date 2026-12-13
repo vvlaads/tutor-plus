@@ -74,7 +74,8 @@
 }
 
 .edit-button,
-.back-button {
+.back-button,
+.copy-button {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -89,8 +90,17 @@
     border: 0
 }
 
-.edit-button:hover {
+.edit-button:hover,
+.copy-button:hover {
     background: #3182ce;
+}
+
+.copy-button {
+    display: flex;
+    justify-content: center;
+    justify-self: center;
+    height: 50px;
+    width: 100%;
 }
 
 .button-icon {
@@ -112,6 +122,7 @@
 
 .student-lessons {
     width: 100%;
+    margin-bottom: 10px;
 }
 
 .student-info,
